@@ -204,7 +204,7 @@ function start_(){
     var q = qs[i];
     if (q.type==='choice'){
       var keys = shuffle(Object.keys(q.options));
-      return {n:q.n,type:'choice',text:q.text,dispOrder:keys,key:q.key,ans:null};
+      return {n:q.n,type:'choice',text:q.text,options:q.options,dispOrder:keys,key:q.key,ans:null};
     }
     return {n:q.n,type:q.type,text:q.text,key:q.key,ans:null};
   });
@@ -389,7 +389,26 @@ $('panelClose').addEventListener('click', function(){
 });
 
 updAttMsg();
-function showErr(e){var b=document.getElementById('errbar');if(b){b.style.display='block';b.textContent='Ошибка: '+((e&&e.message)||e);}}
+function copyErrText(txt){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  var done=false;
+  try{done=document.execCommand('copy')}catch(e){}
+  if(!done&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){})}
+  document.body.removeChild(ta);
+}
+function showErr(e){
+  var msg='Ошибка: '+((e&&e.message)||e);
+  var b=document.getElementById('errbar');
+  if(!b)return;
+  b.style.display='block';
+  b.textContent=msg+' — нажмите на это сообщение, чтобы скопировать текст ошибки';
+  b.style.cursor='pointer';
+  b.onclick=function(){
+    copyErrText(msg);
+    b.textContent=msg+' — текст ошибки скопирован. Пришлите его преподавателю.';
+  };
+}
 function start(){try{start_()}catch(e){showErr(e)}}
 function finish(){try{finish_()}catch(e){showErr(e)}}
 }catch(e){
