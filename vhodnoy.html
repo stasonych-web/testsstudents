@@ -241,7 +241,7 @@ function finishTest(){
   document.getElementById("resWho").innerHTML=
     "<div style=\'font-size:17px;font-weight:800;letter-spacing:.4px;margin-bottom:6px\'>ВХОДНОЙ КОНТРОЛЬ ПО ИСТОРИИ РОССИИ</div>"+
     "<b style=\'font-size:20px\'>ФИО: "+esc(session.fio)+"</b><br>Группа: <b>"+esc(session.group)+"</b> • Вариант "+rec.variant+" • Попытка "+attemptNo+" из 3 • "+new Date().toLocaleDateString("ru-RU")+", "+new Date().toLocaleTimeString("ru-RU").slice(0,5);
-  var rb="<div style='font-size:34px;font-weight:800;margin-bottom:8px'>"+score+" / "+max+"</div>"+
+  var rb="<div style='font-size:34px;font-weight:800;margin-bottom:8px'>"+score+"/"+max+"</div>"+
     "<span class='badge "+gr.cls+"'>Оценка: "+gr.g+"</span>";
   if(attemptNo<MAX_TRY)rb+="<div style='margin-top:12px;color:#555'>Это попытка "+attemptNo+" из 3. Можно пройти тест ещё раз и улучшить результат.</div>";
   else rb+="<div style='margin-top:12px;color:#555'>Использованы все 3 попытки.</div>";

@@ -218,7 +218,7 @@ function saveLink(rec){
 
 function showRes(rec){
   $('resInfo').innerHTML='<b>'+esc(rec.title)+'</b><br>ФИО: <b>'+esc(rec.fio)+'</b><br>Группа: <b>'+esc(rec.grp)+'</b>'+(rec.phn?', тел. …'+esc(rec.phn):'')+'<br>Вариант: '+rec.variant+' · Попытка: '+rec.attempt+' из 3<br>Дата: '+esc(rec.d);
-  $('resScore').textContent='Баллы: '+rec.score+' из '+session.order.length;
+  $('resScore').textContent=rec.score+'/'+session.order.length;
   $('resGrade').textContent='Оценка: '+rec.grade;
   $('bAgain').style.display=rec.attempt<3?'block':'none';
   if(rec.attempt>=3)$('bAgain').textContent='Попытки исчерпаны';

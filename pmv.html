@@ -259,7 +259,7 @@ function finishTest(){
   showResult(rec);
 }
 function showResult(r){
-  $('rScore').textContent=r.s+' из 10';
+  $('rScore').textContent=r.s+'/10';
   $('rGrade').innerHTML='Оценка: <b>'+r.g+'</b>'+(r.g===5?' отлично!':(r.g===4?' хорошо':''));
   $('rFio').textContent=r.fio;$('rGrp').textContent=r.grp;
   $('rMeta').innerHTML='Вариант <b>'+r.v+'</b> • Попытка <b>'+r.a+' из 3</b> • '+r.dt;

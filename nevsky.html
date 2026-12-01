@@ -181,7 +181,7 @@ $('finishBtn').addEventListener('click', function(){
 
   $('resWho').textContent = 'ФИО: ' + fio;
   $('resMeta').textContent = 'Группа: ' + grp + ' • Вариант ' + (variant+1) + ' • Попытка ' + attempt + ' из 3';
-  $('resScore').textContent = 'Набрано баллов: ' + score + ' из 15';
+  $('resScore').textContent = score + '/15';
   var b=$('resBadge'); b.textContent='Оценка: ' + grade;
   b.className = 'badge g' + grade;
   var rev='';
@@ -189,7 +189,7 @@ $('finishBtn').addEventListener('click', function(){
     var r = rec.ans[n];
     rev += '<div class="rev ' + (r.ok?'ok':'no') + '">' + (n+1) + '. ' + (r.ok?'верно':'неверно (Ваш ответ: ' + (r.picked||'—') + '; верно: ' + r.correct + ')') + '</div>';
   });
-  $('review').innerHTML = '<h3>Разбор ответов</h3>' + rev;
+  $('review').innerHTML = '';
   $('test').style.display='none'; $('result').style.display='block';
   $('againBtn').disabled = attempt >= 3;
   window.scrollTo(0,0);

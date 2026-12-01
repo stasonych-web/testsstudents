@@ -189,28 +189,11 @@ $('btn-finish').onclick = function(){
 function renderResult(rec){
   $('resFio').textContent = 'ФИО: ' + rec.fio;
   $('resMeta').textContent = 'Группа: ' + rec.group + ' • Вариант ' + rec.variant + ' • Попытка ' + rec.attempt + ' из ' + MAX_ATTEMPTS + ' • ' + new Date(rec.ts).toLocaleString('ru-RU');
-  $('resScore').textContent = 'Баллов: ' + rec.score + ' из 15';
+  $('resScore').textContent = rec.score + '/15';
   var gEl = $('resGrade');
   gEl.textContent = 'Оценка: ' + rec.grade;
   gEl.className = 'grade g' + rec.grade;
-  var html = '<h3 style="margin-top:20px">Разбор ответов</h3>';
-  for(var qi=0; qi<15; qi++){
-    var orig = cur.order[qi];
-    var item = DATA[rec.variant-1][orig];
-    var myIdx = rec.answers ? null : null; // rec.answers хранится в исходной нумерации? нет — в исходной! см. ниже
-  }
-  // ответ сохранён в исходной нумерации вариантов: rec.answers[i] — буква исходного вопроса i
-  for(var i=0;i<15;i++){
-    var item = DATA[rec.variant-1][i];
-    var myLetter = rec.answers[i];
-    var myIdx = LETTERS.indexOf(myLetter);
-    var okIdx = CORRECT[rec.variant-1][i];
-    var good = (myIdx === okIdx);
-    html += '<div class="rev-item ' + (good?'ok':'bad') + '"><b>' + (i+1) + '.</b> ' + esc(item.q) +
-      '<br>Ваш ответ: ' + myLetter + ') ' + esc(item.opts[myIdx]) +
-      (good ? ' <b>— верно</b>' : '<br>Правильный ответ: ' + LETTERS[okIdx] + ') ' + esc(item.opts[okIdx])) + '</div>';
-  }
-  $('review').innerHTML = html;
+  $('review').innerHTML='';
   var left = MAX_ATTEMPTS - rec.attempt;
   $('btn-retry').textContent = left > 0 ? 'Пройти ещё раз (осталось попыток: ' + left + ')' : 'Попытки исчерпаны';
   $('btn-retry').disabled = (left <= 0);

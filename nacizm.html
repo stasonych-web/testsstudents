@@ -61,7 +61,7 @@ tr.best td{background:#fff8dc}
   <label for="phone">Последние 4 цифры телефона (для сверки результата, необязательно)</label>
   <input id="phone" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
   <p id="attMsg" style="font-size:.9rem;color:#5f6b7a"></p>
-  <button id="startBtn">Начать тест</button>
+  <button id="startBtn" type="button">Начать тест</button>
   <div style="margin-top:10px"><button id="panelBtn" type="button">Панель преподавателя</button></div>
 </div>
 
@@ -186,11 +186,13 @@ var cur = null; // текущая попытка
 function show(id){['startScr','quizScr','resultScr','lockScr','panelScr'].forEach(function(s){$(s).classList.add('hide')});
   if(id)$(id).classList.remove('hide');}
 
-$('startBtn').addEventListener('click', start);
+$('startBtn').setAttribute('type','button');
+  $('startBtn').addEventListener('click', start);
+  $('startBtn').addEventListener('touchend', function(ev){ev.preventDefault(); start();});
 $('fio').addEventListener('keydown', function(e){if(e.key==='Enter')start()});
 $('grp').addEventListener('keydown', function(e){if(e.key==='Enter')start()});
 
-function start(){
+function start_(){
   if (attempts >= MAX_TRIES){show('lockScr');return}
   var fio = $('fio').value.trim(), grp = $('grp').value.trim(), ph = $('phone').value.trim();
   if (!fio || !grp){$('attMsg').textContent='Заполните ФИО и номер группы.';$('attMsg').style.color='#a50e0e';return}
@@ -245,9 +247,11 @@ $('quizBody').addEventListener('click', function(e){
   b.classList.add('sel');
 });
 
-$('finishBtn').addEventListener('click', finish);
+$('finishBtn').setAttribute('type','button');
+  $('finishBtn').addEventListener('click', finish);
+  $('finishBtn').addEventListener('touchend', function(ev){ev.preventDefault(); finish();});
 
-function finish(){
+function finish_(){
   // собрать открытые ответы
   document.querySelectorAll('.openInput').forEach(function(inp){
     cur.items[+inp.getAttribute('data-qi')].ans = inp.value.trim();
@@ -272,7 +276,7 @@ function finish(){
 
 function renderResult(rec){
   $('resGrade').textContent = 'Оценка: ' + rec.grade;
-  $('resScore').textContent = rec.score + ' из ' + rec.max;
+  $('resScore').textContent = rec.score + '/' + rec.max;
   $('resMeta').innerHTML = '<b>'+esc(TEST_TITLE)+'</b><br>'+
     'ФИО: '+esc(rec.fio)+'<br>Группа: '+esc(rec.grp)+'<br>'+
     'Вариант: '+rec.variant+' · Попытка: '+rec.attempt+' из '+MAX_TRIES+'<br>Дата: '+esc(rec.date);
@@ -385,6 +389,9 @@ $('panelClose').addEventListener('click', function(){
 });
 
 updAttMsg();
+function showErr(e){var b=document.getElementById('errbar');if(b){b.style.display='block';b.textContent='Ошибка: '+((e&&e.message)||e);}}
+function start(){try{start_()}catch(e){showErr(e)}}
+function finish(){try{finish_()}catch(e){showErr(e)}}
 }catch(e){
   var bar = document.getElementById('errbar');
   bar.style.display='block';

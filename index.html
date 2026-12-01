@@ -5,62 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тесты по истории — 10 класс</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body { font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; background:#f0f2f5; color:#1a1a2e; min-height:100vh; padding:16px 12px 40px; }
-.wrap { max-width:640px; margin:0 auto; }
-h1 { font-size:1.5rem; text-align:center; margin:18px 0 6px; }
-.sub { text-align:center; color:#555; font-size:.95rem; margin-bottom:22px; }
-.section { background:#fff; border-radius:14px; padding:16px 14px; margin-bottom:18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
-.section h2 { font-size:1.1rem; margin-bottom:12px; padding-left:12px; border-left:5px solid transparent; }
-.section h2.rus { border-color:#d33; }
-.section h2.gen { border-color:#36c; }
-ul { list-style:none; }
-li { margin-bottom:8px; }
-li a { display:flex; align-items:center; gap:10px; padding:13px 12px; background:#f7f8fa; border-radius:10px; text-decoration:none; color:#1a1a2e; font-size:1rem; line-height:1.35; transition:background .15s; }
-li a:active { background:#e8eaf0; }
-.dot { flex:0 0 10px; width:10px; height:10px; border-radius:50%; }
-.dot.rus { background:#d33; }
-.dot.gen { background:#36c; }
-.num { color:#888; font-weight:600; min-width:22px; }
-.note { background:#fff; border-radius:14px; padding:14px 16px; font-size:.88rem; color:#444; line-height:1.55; box-shadow:0 1px 4px rgba(0,0,0,.08); }
-.note b { color:#1a1a2e; }
+:root{--bg:#f0f2f5;--ink:#222;--ru:#b71c1c;--gen:#1a237e;--card:#fff;--line:#dde0e5;--gold:#fff8e1;--goldink:#7a5b00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;padding:24px 14px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:24px;margin-bottom:6px;text-align:center}
+.sub{text-align:center;color:#555;font-size:14px;margin-bottom:22px}
+h2{font-size:18px;margin:26px 0 12px;padding-left:12px;border-left:5px solid}
+h2.ru{border-color:var(--ru)}h2.gen{border-color:var(--gen)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:block;text-decoration:none;color:inherit;transition:box-shadow .15s}
+.card:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.card b{font-size:16px}
+.num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;color:#fff;font-size:13px;margin-right:8px}
+.num.ru{background:var(--ru)}.num.gen{background:var(--gen)}
+.meta{color:#666;font-size:13px;margin-top:6px;margin-left:34px}
+.note{margin-top:26px;background:var(--gold);color:var(--goldink);border:1px solid #f0d880;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Тесты по истории — 10 класс</h1>
-<p class="sub">Выберите дисциплину, затем тест</p>
+<p class="sub">Выберите дисциплину и тест. Вариант выдаётся случайно, порядок вопросов меняется при каждой попытке.</p>
 
-<div class="section">
-<h2 class="rus">История России</h2>
-<ul>
-<li><a href="vhodnoy.html"><span class="dot rus"></span><span class="num">1.</span><span>Входной контроль по истории России</span></a></li>
-<li><a href="derzhava.html"><span class="dot rus"></span><span class="num">2.</span><span>Россия — Великая наша держава</span></a></li>
-<li><a href="nevsky.html"><span class="dot rus"></span><span class="num">3.</span><span>Александр Невский — спаситель Руси</span></a></li>
-<li><a href="smuta.html"><span class="dot rus"></span><span class="num">4.</span><span>Смута и её преодоление</span></a></li>
-<li><a href="ekaterina.html"><span class="dot rus"></span><span class="num">5.</span><span>Отторженная возвратих (Екатерина II Великая)</span></a></li>
-</ul>
-</div>
+<h2 class="ru">История России</h2>
+<a class="card" href="vhodnoy.html"><span class="num ru">1</span><b>Входной контроль по истории России</b><div class="meta">2 варианта · 20 вопросов · повторение курса 9 класса</div></a>
+<a class="card" href="derzhava.html"><span class="num ru">2</span><b>Россия — Великая наша держава</b><div class="meta">10 вариантов · 15 вопросов</div></a>
+<a class="card" href="nevsky.html"><span class="num ru">3</span><b>Александр Невский — спаситель Руси</b><div class="meta">10 вариантов · 15 вопросов</div></a>
+<a class="card" href="smuta.html"><span class="num ru">4</span><b>Смута и её преодоление</b><div class="meta">30 вариантов · 20 вопросов</div></a>
+<a class="card" href="ekaterina.html"><span class="num ru">5</span><b>Отторженная возвратих (Екатерина II Великая)</b><div class="meta">2 варианта · 15 вопросов</div></a>
 
-<div class="section">
 <h2 class="gen">Всеобщая история</h2>
-<ul>
-<li><a href="pmv.html"><span class="dot gen"></span><span class="num">1.</span><span>Мир накануне и в годы Первой мировой войны</span></a></li>
-<li><a href="strany1920.html"><span class="dot gen"></span><span class="num">2.</span><span>Страны Европы и Северной Америки в 1920-е гг.</span></a></li>
-<li><a href="fashizm.html"><span class="dot gen"></span><span class="num">3.</span><span>Итальянский фашизм. Авторитарные режимы в Европе</span></a></li>
-<li><a href="nacizm.html"><span class="dot gen"></span><span class="num">4.</span><span>Германский нацизм. Нарастание агрессии в мире</span></a></li>
-</ul>
-</div>
+<a class="card" href="pmv.html"><span class="num gen">1</span><b>Мир накануне и в годы Первой мировой войны</b><div class="meta">30 вариантов · 10 вопросов</div></a>
+<a class="card" href="strany1920.html"><span class="num gen">2</span><b>Страны Европы и Северной Америки в 1920-е гг.</b><div class="meta">30 вариантов · 10 вопросов</div></a>
+<a class="card" href="fashizm.html"><span class="num gen">3</span><b>Итальянский фашизм. Авторитарные режимы в Европе</b><div class="meta">30 вариантов · 10 вопросов</div></a>
+<a class="card" href="nacizm.html"><span class="num gen">4</span><b>Германский нацизм. Нарастание агрессии в мире</b><div class="meta">30 вариантов · 10 вопросов</div></a>
 
-<div class="note">
-<b>Памятка для учеников:</b> время прохождения не ограничено; у вас 3 попытки, вариант и порядок вопросов меняются при каждой попытке. Результаты хранятся в браузере на том устройстве, где вы проходили тест, — не закрывайте вкладку до проверки преподавателем или пришлите скриншот результата в TG: @MrStasonych с пометкой: Результаты теста. Отчёт будет сформирован в Excel — преподаватель скачает его и посмотрит ваш результат, отдельно отправлять ничего не нужно.
+<div class="note"><b>Памятка для учеников:</b> время не ограничено; у вас 3 попытки на тест; результаты хранятся в браузере на том устройстве, где вы проходили тест, поэтому не закрывайте вкладку до проверки преподавателем или пришлите скриншот результата в TG: @MrStasonych с пометкой: Результаты теста. Отчёт будет сформирован в Excel — преподаватель скачает его и посмотрит ваш результат, отдельно отправлять ничего не нужно.</div>
 </div>
-</div>
-<script>
-document.addEventListener('click', function(e){
-  var a = e.target.closest('a');
-  if (a) { a.style.opacity = '.7'; }
-});
-</script>
 </body>
 </html>

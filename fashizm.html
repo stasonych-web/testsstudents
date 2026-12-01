@@ -173,7 +173,7 @@ function finish(){
     enc:btoa(unescape(encodeURIComponent(JSON.stringify([fio,gr,tel,vNum,attempt,score,grade,now.toISOString()]))))};
   var r=loadRes();r.push(rec);saveRes(r);
   $('resInfo').innerHTML='<b>ФИО:</b> '+esc(fio)+'<br><b>Группа:</b> '+esc(gr)+'<br><b>Тест:</b> Итальянский фашизм. Авторитарные режимы в Европе<br><b>Вариант:</b> '+vNum+' · <b>Попытка:</b> '+attempt+' из 3 · <b>Дата:</b> '+rec.dt;
-  $('resScore').innerHTML='Верных ответов: '+score+' из 10<br>Оценка: '+grade;
+  $('resScore').innerHTML=score+'/10<br>Оценка: '+grade;
   show('screenTest',false);show('screenResult',true);
 }
 
