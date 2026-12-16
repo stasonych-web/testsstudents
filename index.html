@@ -1,39 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тесты по всеобщей истории и истории России</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f0f2f5; color: #1c2333; min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 24px 16px 40px;
-  }
-  h1 { font-size: 24px; text-align: center; margin-bottom: 6px; }
-  .wrap { width: 100%; max-width: 720px; }
-  .section { margin-top: 22px; }
-  .section-title {
-    font-size: 19px; font-weight: 700; margin-bottom: 12px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .mark { width: 10px; height: 26px; border-radius: 4px; flex: none; }
-  .mark-red { background: #d64545; }
-  .mark-blue { background: #3b6fd4; }
-  .card {
-    background: #fff; border-radius: 12px; padding: 14px 18px;
-    margin-bottom: 10px; display: flex; align-items: center;
-    justify-content: space-between; gap: 12px;
-    text-decoration: none; color: inherit;
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
-    transition: transform .12s, box-shadow .12s;
-  }
-  .card:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.12); }
-  .card:active { transform: scale(.99); }
-  .name { font-size: 16px; font-weight: 600; }
-  .meta { font-size: 13px; color: #7a8299; white-space: nowrap; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; background:#f2f4f7; color:#222; }
+  .wrap { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.35rem; text-align:center; margin:8px 0 24px; }
+  .section { background:#fff; border-radius:14px; padding:16px 18px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .section h2 { font-size:1.05rem; margin:0 0 4px; color:#1a3c8f; }
+  .section .note { font-size:.82rem; color:#888; margin:0 0 10px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { margin:6px 0; }
+  a { display:block; padding:10px 14px; background:#f6f8ff; border:1px solid #dfe6f5; border-radius:10px; color:#1a3c8f; text-decoration:none; font-size:.98rem; }
+  a:active { background:#e8eeff; }
 </style>
 </head>
 <body>
@@ -41,22 +22,28 @@
   <h1>Тесты по всеобщей истории и истории России</h1>
 
   <div class="section">
-    <div class="section-title"><span class="mark mark-red"></span>История России <span style="font-weight:400;font-size:14px;color:#7a8299;">(1 курс на базе 11 классов, 2 курс на базе 9 классов)</span></div>
-    <a class="card" href="vhodnoy.html"><span class="name">Входной контроль</span><span class="meta">2 × 20</span></a>
-    <a class="card" href="derzhava.html"><span class="name">Россия — Великая наша держава</span><span class="meta">10 × 15</span></a>
-    <a class="card" href="nevsky.html"><span class="name">Александр Невский</span><span class="meta">10 × 15</span></a>
-    <a class="card" href="smuta.html"><span class="name">Смута и её преодоление</span><span class="meta">30 × 20</span></a>
-    <a class="card" href="ekaterina.html"><span class="name">Екатерина II Великая</span><span class="meta">2 × 15</span></a>
+    <h2>История России</h2>
+    <p class="note">(1 курс на базе 11 классов, 2 курс на базе 9 классов)</p>
+    <ul>
+        <li><a href="vhodnoy.html">Входной контроль</a></li>
+        <li><a href="derzhava.html">Россия — Великая наша держава</a></li>
+        <li><a href="nevsky.html">Александр Невский</a></li>
+        <li><a href="smuta.html">Смута и её преодоление</a></li>
+        <li><a href="ekaterina.html">Екатерина II Великая</a></li>
+    </ul>
   </div>
 
   <div class="section">
-    <div class="section-title"><span class="mark mark-blue"></span>Всеобщая история <span style="font-weight:400;font-size:14px;color:#7a8299;">(1 курс на базе 9 классов)</span></div>
-    <a class="card" href="pmv.html"><span class="name">Мир накануне и в годы Первой мировой войны</span><span class="meta">30 × 10</span></a>
-    <a class="card" href="strany1920.html"><span class="name">Страны Европы и Северной Америки в 1920-е гг.</span><span class="meta">30 × 10</span></a>
-    <a class="card" href="fashizm.html"><span class="name">Итальянский фашизм</span><span class="meta">30 × 10</span></a>
-    <a class="card" href="nacizm.html"><span class="name">Германский нацизм</span><span class="meta">30 × 10</span></a>
-    <a class="card" href="razgrom.html"><span class="name">Разгром Германии, Японии и их союзников</span><span class="meta">30 × 10</span></a>
-    <a class="card" href="itog1945.html"><span class="name">Повторительно-обобщающий урок «Всеобщая история. 1914–1945 гг.»</span><span class="meta">30 × 10</span></a>
+    <h2>Всеобщая история</h2>
+    <p class="note">(1 курс на базе 9 классов)</p>
+    <ul>
+        <li><a href="pmv.html">Мир накануне и в годы Первой мировой войны</a></li>
+        <li><a href="strany1920.html">Страны Европы и Северной Америки в 1920-е гг.</a></li>
+        <li><a href="fashizm.html">Итальянский фашизм</a></li>
+        <li><a href="nacizm.html">Германский нацизм</a></li>
+        <li><a href="razgrom.html">Разгром Германии, Японии и их союзников</a></li>
+        <li><a href="itog1945.html">Итоговый тест по всеобщей истории 1914–1945 гг.</a></li>
+    </ul>
   </div>
 </div>
 </body>
