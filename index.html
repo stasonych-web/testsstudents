@@ -1,31 +1,46 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тесты по всеобщей истории и истории России</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#f2f4f7;color:#1c2733;min-height:100vh}
-.wrap{max-width:640px;margin:0 auto;padding:24px 14px 40px}
-.top{background:#2f6fdb;color:#fff;border-radius:14px;padding:18px;margin-bottom:18px}
-.top h1{font-size:21px;line-height:1.35;font-weight:700}
-h2{font-size:15px;color:#5b6b7c;margin:18px 0 10px;font-weight:700}
-h2 .note{font-weight:400;font-size:12px;color:#8a97a6}
-a.card{display:block;background:#fff;border:1px solid #e1e6ee;border-left:4px solid #2f6fdb;border-radius:12px;padding:14px 16px;margin-bottom:10px;color:#1c2733;text-decoration:none;font-size:16px;font-weight:600}
-a.card:hover{border-color:#2f6fdb}
-.ru{border-left-color:#d64545}
-</style></head><body><div class="wrap">
-<div class="top"><h1>Тесты по всеобщей истории и истории России</h1></div>
-<h2>История России <span class="note">(1 курс на базе 11 классов, 2 курс на базе 9 классов)</span></h2>
-<a class="card ru" href="vhodnoy.html">Входной контроль</a>
-<a class="card ru" href="derzhava.html">Россия — Великая наша держава</a>
-<a class="card ru" href="nevsky.html">Александр Невский</a>
-<a class="card ru" href="smuta.html">Смута и её преодоление</a>
-<a class="card ru" href="ekaterina.html">Екатерина II Великая</a>
-<h2>Всеобщая история <span class="note">(1 курс на базе 9 классов)</span></h2>
-<a class="card" href="pmv.html">Мир накануне и в годы Первой мировой войны</a>
-<a class="card" href="strany1920.html">Страны Европы и Северной Америки в 1920-е гг.</a>
-<a class="card" href="fashizm.html">Итальянский фашизм</a>
-<a class="card" href="nacizm.html">Германский нацизм</a>
-<a class="card" href="razgrom.html">Разгром Германии, Японии и их союзников</a>
-<a class="card" href="itog1945.html">Итоговый тест по всеобщей истории 1914–1945 гг.</a>
-</div></body></html>
+:root{--bg:#eef1f5;--card:#ffffff;--accent:#2f6fed;--accent-dark:#1d4fc4;--text:#1c2330;--muted:#69748a;--line:#dde3ec;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:8px 0 20px;line-height:1.25}
+h2{font-size:18px;margin:26px 0 10px;color:var(--accent-dark)}
+.sub{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+.grid{display:flex;flex-direction:column;gap:10px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+a.card:active{background:#f4f7ff}
+a.card .t{font-size:16px;font-weight:600}
+footer{margin-top:30px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Тесты по всеобщей истории и истории России</h1>
+
+<h2>История России <span class="sub">(1 курс на базе 11 классов, 2 курс на базе 9 классов)</span></h2>
+<div class="grid">
+<a class="card" href="vhodnoy.html"><span class="t">Входной контроль</span></a>
+<a class="card" href="derzhava.html"><span class="t">Московская держава</span></a>
+<a class="card" href="nevsky.html"><span class="t">Александр Невский</span></a>
+<a class="card" href="smuta.html"><span class="t">Смутное время</span></a>
+<a class="card" href="ekaterina.html"><span class="t">Екатерина II</span></a>
+</div>
+
+<h2>Всеобщая история <span class="sub">(1 курс на базе 9 классов)</span></h2>
+<div class="grid">
+<a class="card" href="pmv.html"><span class="t">Первая мировая война</span></a>
+<a class="card" href="strany1920.html"><span class="t">Страны Европы и США в 1920-е годы</span></a>
+<a class="card" href="fashizm.html"><span class="t">Фашизм в Италии и Германии</span></a>
+<a class="card" href="nacizm.html"><span class="t">Германский нацизм</span></a>
+</div>
+
+<footer>Материалы для учебных целей. Тесты открываются на компьютере и телефоне.</footer>
+</div>
+</body>
+</html>
