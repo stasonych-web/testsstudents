@@ -9,53 +9,48 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: #f2f3f5;
-    color: #1c2733;
+    color: #1c1d20;
     min-height: 100vh;
-    padding: 24px 16px 48px;
+    padding: 24px 16px 40px;
   }
-  .wrap { max-width: 720px; margin: 0 auto; }
+  .wrap { max-width: 640px; margin: 0 auto; }
   h1 {
     font-size: 26px;
-    font-weight: 700;
     text-align: center;
     margin-bottom: 28px;
-    color: #1c2733;
+    font-weight: 700;
   }
-  h2 {
+  .section-title {
     font-size: 19px;
     font-weight: 700;
-    margin: 28px 0 12px;
-    color: #1c2733;
+    margin: 26px 0 4px;
   }
-  h2 .note {
-    display: block;
+  .section-note {
     font-size: 13px;
-    font-weight: 400;
-    color: #79808a;
-    margin-top: 2px;
+    color: #6d7178;
+    margin-bottom: 12px;
   }
-  .card {
+  .test {
     display: block;
     background: #ffffff;
-    border: 1px solid #e4e7eb;
     border-radius: 14px;
-    padding: 15px 18px;
+    padding: 16px 18px;
     margin-bottom: 10px;
     text-decoration: none;
-    color: #1c2733;
+    color: #1c1d20;
     font-size: 16px;
     font-weight: 500;
-    transition: box-shadow .15s, transform .15s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
   }
-  .card:active { transform: scale(.985); }
-  @media (hover: hover) {
-    .card:hover { box-shadow: 0 4px 14px rgba(28,39,51,.10); }
+  .test:active {
+    transform: scale(0.99);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.12);
   }
-  .footer {
-    margin-top: 32px;
-    text-align: center;
-    font-size: 12px;
-    color: #9aa0a8;
+  .arrow {
+    float: right;
+    color: #3b6fe0;
+    font-weight: 700;
   }
 </style>
 </head>
@@ -63,20 +58,22 @@
 <div class="wrap">
   <h1>Тесты по всеобщей истории и истории России</h1>
 
-  <h2>История России<span class="note">1 курс на базе 11 классов, 2 курс на базе 9 классов</span></h2>
-  <a class="card" href="vhodnoy.html">Входной контроль</a>
-  <a class="card" href="derzhava.html">Россия — Великая наша держава</a>
-  <a class="card" href="nevsky.html">Александр Невский</a>
-  <a class="card" href="smuta.html">Смута и её преодоление</a>
-  <a class="card" href="ekaterina.html">Екатерина II Великая</a>
+  <div class="section-title">История России</div>
+  <div class="section-note">1 курс на базе 11 классов, 2 курс на базе 9 классов</div>
 
-  <h2>Всеобщая история<span class="note">1 курс на базе 9 классов</span></h2>
-  <a class="card" href="pmv.html">Мир накануне и в годы Первой мировой войны</a>
-  <a class="card" href="strany1920.html">Страны Европы и Северной Америки в 1920-е гг.</a>
-  <a class="card" href="fashizm.html">Итальянский фашизм</a>
-  <a class="card" href="nacizm.html">Германский нацизм</a>
+  <a class="test" href="vhodnoy.html">Входной контроль <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="derzhava.html">Россия — Великая наша держава <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="nevsky.html">Александр Невский <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="smuta.html">Смута и её преодоление <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="ekaterina.html">Екатерина II Великая <span class="arrow">&rsaquo;</span></a>
 
-  <div class="footer">История · 10 класс</div>
+  <div class="section-title">Всеобщая история</div>
+  <div class="section-note">1 курс на базе 9 классов</div>
+
+  <a class="test" href="pmv.html">Мир накануне и в годы Первой мировой войны <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="strany1920.html">Страны Европы и Северной Америки в 1920-е гг. <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="fashizm.html">Итальянский фашизм <span class="arrow">&rsaquo;</span></a>
+  <a class="test" href="nacizm.html">Германский нацизм <span class="arrow">&rsaquo;</span></a>
 </div>
 </body>
 </html>
