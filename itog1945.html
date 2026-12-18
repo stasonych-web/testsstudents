@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Повторительно-обобщающий урок по курсу «Всеобщая история. 1914 – 1945 гг.»</title>
+<title>Итоговый тест по курсу «Всеобщая история. 1914 – 1945 гг.»</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;background:#eef1f6;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef1f6;margin:0;padding:0}
 .wrap{max-width:660px;margin:0 auto;padding:14px}
 .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,30,80,.10);padding:20px;margin-bottom:14px}
 h1{font-size:20px;margin:0 0 10px}h2{font-size:17px;margin:0 0 8px}
@@ -32,12 +32,13 @@ th{background:#f2f5fb}
 .best{background:#fff6b8}
 a{color:#2c3e66}
 .small{font-size:12px;color:#8b93a8}
+.noselect{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div id="screen_start" class="card">
-<h1 id="st_title" title="Панель учителя">Повторительно-обобщающий урок по курсу «Всеобщая история. 1914 – 1945 гг.»</h1>
+<h1 id="st_title" title="Панель преподавателя">Итоговый тест по курсу «Всеобщая история. 1914 – 1945 гг.»</h1>
 <div class="rules">
 <b>История · 10 класс</b>
 <ul>
@@ -46,13 +47,12 @@ a{color:#2c3e66}
 <li>Вопросы идут по одному, вернуться назад нельзя. Открытый вопрос: введите краткий ответ и нажмите «Ответить» — пустой не принимается.</li>
 <li><b>3 попытки.</b> Оценка: 9–10 верных — «5», 7–8 — «4», 5–6 — «3», 0–4 — «2».</li>
 <li>Вариант назначается случайно (1–30).</li>
-<li>После завершения скопируйте ссылку с результатом (или сделайте скриншот) и отправьте учителю в Telegram <b>@MrStasonych</b>.</li>
+<li>После завершения сделайте скриншот результата (текст можно скопировать и переслать) и отправьте преподавателю в Telegram <b>@MrStasonych</b>.</li>
 </ul>
 </div>
 <input id="f_name" type="text" placeholder="Фамилия, имя" autocomplete="off">
 <input id="f_group" type="text" placeholder="Номер группы" autocomplete="off">
 <button class="btn" onclick="startTest()">Начать тест</button>
-<a class="btn sec" style="text-align:center;text-decoration:none" href="index.html">← К списку тестов</a>
 </div>
 
 <div id="screen_quiz" class="card" style="display:none">
@@ -64,17 +64,14 @@ a{color:#2c3e66}
 </div>
 
 <div id="screen_result" class="card" style="display:none">
-<h1>Результат</h1>
+<div class="small" style="margin-bottom:6px">Итоговый тест по курсу «Всеобщая история. 1914 – 1945 гг.»</div><h1>Результат</h1>
 <div class="res" id="r_grade"></div>
 <div class="rules" id="r_text"></div>
-<input id="r_link" type="text" readonly onclick="this.select()">
-<button class="btn" onclick="copyLink()">Скопировать ссылку с результатом</button>
-<div class="rules" style="margin-top:10px">Отправьте ссылку или скриншот учителю в Telegram <b>@MrStasonych</b></div>
-<a class="btn sec" style="text-align:center;text-decoration:none" href="index.html">← К списку тестов</a>
+<div class="rules" style="margin-top:10px">Сделайте скриншот или скопируйте текст результата и отправьте преподавателю в Telegram <b>@MrStasonych</b></div>
 </div>
 
 <div id="panel" class="card" style="display:none">
-<h2>Панель учителя — результаты</h2>
+<h2>Панель преподавателя — результаты</h2>
 <div id="p_tbl" style="overflow-x:auto"></div>
 <button class="btn" onclick="csv()">Скачать CSV</button>
 <button class="btn sec" onclick="clr()">Очистить результаты</button>
@@ -88,14 +85,14 @@ var S={name:'',gr:'',v:0,i:0,ok:0,timer:null,left:120};
 function $(x){return document.getElementById(x)}
 function esc(s){return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function norm(s){return (s+'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/gi,'')}
-function show(id){['screen_start','screen_quiz','screen_result','panel'].forEach(function(x){$(x).style.display=(x===id?'block':'none')})}
+function show(id){['screen_start','screen_quiz','screen_result','panel'].forEach(function(x){$(x).style.display=(x===id?'block':'none')});document.body.classList.toggle('noselect',id==='screen_quiz')}
 function startTest(){
  S.name=$('f_name').value.trim(); S.gr=$('f_group').value.trim();
  if(!S.name){alert('Введите фамилию и имя');return}
  if(!S.gr){alert('Введите номер группы');return}
  var ak=TKEY+'_att_'+S.name+'|'+S.gr;
  var n=parseInt(localStorage.getItem(ak)||'0',10);
- if(n>=3){alert('Попытки для этой фамилии исчерпаны (3 из 3). Отправьте результат учителю.');return}
+ if(n>=3){alert('Попытки для этой фамилии исчерпаны (3 из 3). Отправьте результат преподавателю.');return}
  localStorage.setItem(ak,n+1);
  S.v=1+Math.floor(Math.random()*30); S.i=0; S.ok=0;
  show('screen_quiz'); showQ();
@@ -149,27 +146,11 @@ function finish(){
  var c=S.ok, g=c>=9?5:(c>=7?4:(c>=5?3:2));
  var rec={n:S.name,g:S.gr,v:S.v,c:c,grade:g,t:Date.now()};
  try{var arr=JSON.parse(localStorage.getItem(TKEY)||'[]');arr.push(rec);localStorage.setItem(TKEY,JSON.stringify(arr))}catch(e){}
- var link=location.href.split('#')[0]+'#r='+btoa(unescape(encodeURIComponent(JSON.stringify(rec))));
  $('r_grade').textContent='Оценка: '+g;
  $('r_text').innerHTML='Верных ответов: <b>'+c+'</b> из 10 · Вариант '+S.v+' · '+esc(S.name)+', группа '+esc(S.gr);
- $('r_link').value=link;
  show('screen_result');
 }
-function copyLink(){
- var l=$('r_link').value;
- function fb(){var ta=document.createElement('textarea');ta.value=l;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('Ссылка скопирована')}catch(e){prompt('Скопируйте вручную:',l)}document.body.removeChild(ta)}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(function(){alert('Ссылка скопирована')},fb)}else fb();
-}
-(function(){
- var m=location.hash.match(/^#r=(.+)$/);
- if(m){try{
-  var r=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-  $('r_grade').textContent='Оценка: '+r.grade;
-  $('r_text').innerHTML=esc(r.n)+', группа '+esc(r.g)+' · вариант '+r.v+' · верных: <b>'+r.c+'</b> из 10';
-  $('r_link').value=location.href;
-  show('screen_result');
- }catch(e){}}
-})();
+
 var clicks=0,ct=null;
 $('st_title').onclick=function(){clicks++;if(ct)clearTimeout(ct);ct=setTimeout(function(){clicks=0},2500);
  if(clicks>=5){clicks=0;var p=prompt('Пароль:');if(p==='istoriya10')openPanel()}};

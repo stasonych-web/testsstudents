@@ -7,7 +7,8 @@
 <style>
   :root{--blue:#1a4b8c;--blue2:#2563b0;--red:#c62828;--bg:#f2f5fa}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#222;-webkit-user-select:none;user-select:none}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#222}
+  body.no-copy,body.no-copy *{-webkit-user-select:none;user-select:none}
   .wrap{max-width:680px;margin:0 auto;padding:18px 14px 40px}
   .card{background:#fff;border-radius:14px;padding:22px 20px;box-shadow:0 2px 10px rgba(20,40,80,.08);margin-top:14px}
   h1{font-size:1.35rem;margin:6px 0 4px;line-height:1.3}
@@ -75,10 +76,7 @@
     <div class="resBig" id="resScore"></div>
     <div class="resGrade" id="resGrade"></div>
     <div class="sub" id="resMeta" style="text-align:center;margin-top:8px"></div>
-    <button id="copyLinkBtn" class="ghost">Скопировать ссылку с результатом</button>
-    <div class="err" id="copyMsg" style="text-align:center"></div>
     <button id="againBtn" class="ghost">Пройти ещё раз</button>
-    <button id="homeBtn" class="ghost">На главную</button>
     <div class="note">
       Результаты хранятся в браузере на том устройстве, где Вы проходили тест, поэтому не закрывайте вкладку до проверки преподавателем или пришлите скриншот результата в TG: @MrStasonych с пометкой: Результаты теста. Результаты Вы можете показать преподавателю лично, либо они сохранятся, и отчёт сформируется в Excel — преподаватель потом скачает его и посмотрит результат. При желании результат можно улучшить: у Вас есть 3 попытки.
     </div>
@@ -89,7 +87,6 @@
     <h1>Попытки исчерпаны</h1>
     <p style="margin:12px 0">Попытки исчерпаны (3 из 3). Обратитесь к преподавателю, если считаете, что это ошибка.</p>
     <div class="note">Результаты хранятся в браузере на том устройстве, где Вы проходили тест, поэтому не закрывайте вкладку до проверки преподавателем или пришлите скриншот результата в TG: @MrStasonych с пометкой: Результаты теста.</div>
-    <button id="lockHomeBtn" class="ghost">На главную</button>
   </div>
 
   <!-- панель -->
@@ -140,7 +137,7 @@ function checkOpen(q, val){
 
 // экраны
 var SCREENS=['startScr','quizScr','resultScr','lockScr','panelScr'];
-function show(id){for(var i=0;i<SCREENS.length;i++)$(SCREENS[i]).classList.add('hide');if(id)$(id).classList.remove('hide')}
+function show(id){for(var i=0;i<SCREENS.length;i++)$(SCREENS[i]).classList.add('hide');if(id)$(id).classList.remove('hide');document.body.classList.toggle('no-copy', id==='quizScr');}
 
 // ---- записи (совместимость со старыми форматами) ----
 function recFio(r){return r.fio||''}
@@ -346,65 +343,13 @@ function renderResult(rec, score, max){
   $('resScore').textContent = score+'/'+max;
   $('resGrade').textContent = 'Оценка: '+(score>=9?'«5»':score>=7?'«4»':score>=5?'«3»':'«2»');
   $('resMeta').innerHTML = '<b>'+esc(recFio(rec))+'</b> · группа '+esc(recGr(rec))+' · вариант '+esc(recVar(rec))+' · попытка '+esc(recAtt(rec))+' · '+esc(recDt(rec));
-  $('copyMsg').textContent='';
 }
 
-// ---- копирование ссылки с результатом ----
-$('copyLinkBtn').addEventListener('click', function(){
-  if(!curResult) return;
-  var payload;
-  if(CFG.recMode==='fashizm'){ payload = curResult.enc }
-  else { payload = btoa(encodeURIComponent(JSON.stringify(curResult))) }
-  var url = location.href.split('#')[0] + '#r=' + payload;
-  var done=function(){$('copyMsg').textContent='Ссылка скопирована. Отправьте её преподавателю.'};
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url); done() });
-  } else { fallbackCopy(url); done() }
-});
-$('copyLinkBtn').setAttribute('type','button');
-function fallbackCopy(text){
-  var ta=document.createElement('textarea'); ta.value=text;
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy') }catch(e){}
-  document.body.removeChild(ta);
-}
 
-// ---- приём результата по ссылке ----
-(function(){
-  var m = location.hash.match(/^#r=(.+)$/);
-  if(!m) return;
-  try{
-    var raw = decodeURIComponent(atob(m[1]));
-    var obj = JSON.parse(raw);
-    var rec;
-    if(Array.isArray(obj)){
-      if(obj.length>=8){ rec = {fio:obj[0], gr:obj[1], v:obj[3], at:obj[4], s:obj[5], g:obj[6], dt:''} }
-      else { rec = {fio:obj[0], gr:obj[1], v:obj[2], at:obj[3], s:obj[4], g:obj[5], dt:''} }
-    } else { rec = obj }
-    if(!rec || !recFio(rec) || !('s' in rec) && !('score' in rec)) return;
-    if(CFG.recMode==='nacizm'){
-      var got = lsGet(CFG.panelKey, []);
-      rec.received = new Date().toLocaleString('ru-RU');
-      got.push(rec); lsSet(CFG.panelKey, got);
-    } else {
-      var rr = lsGet(CFG.store, []);
-      rr.push({fio:recFio(rec), gr:recGr(rec), v:recVar(rec), at:recAtt(rec), s:recScore(rec), g:recGrade(rec), dt:recDt(rec)||new Date().toLocaleDateString('ru-RU')});
-      lsSet(CFG.store, rr);
-    }
-    curResult = rec;
-    var sc = recScore(rec), mx = ('max' in rec)? rec.max : TEST.variants['1'].length;
-    renderResult(rec, sc, mx);
-    show('resultScr');
-  }catch(e){}
-})();
 
 // ---- навигация ----
 $('againBtn').addEventListener('click', function(){ if(timerId){clearInterval(timerId);timerId=null} cur=null; show('startScr') });
 $('againBtn').setAttribute('type','button');
-$('homeBtn').addEventListener('click', function(){ if(timerId){clearInterval(timerId);timerId=null} cur=null; show('startScr') });
-$('homeBtn').setAttribute('type','button');
-$('lockHomeBtn').addEventListener('click', function(){ cur=null; show('startScr') });
-$('lockHomeBtn').setAttribute('type','button');
 
 // ---- панель: 5 кликов по заголовку ----
 $('pageHead').addEventListener('click', function(){
@@ -478,16 +423,18 @@ $('panelClose').setAttribute('type','button');
 
 // ---- запрет копирования материалов теста ----
 document.addEventListener('copy', function(e){
+  if(!document.body.classList.contains('no-copy')) return;
   if(e && e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA')) return;
   e.preventDefault();
 });
 document.addEventListener('contextmenu', function(e){
+  if(!document.body.classList.contains('no-copy')) return;
   if(e && e.target && (e.target.tagName==='INPUT')) return;
   e.preventDefault();
 });
 
-// при открытии: если ссылка с результатом уже обработана выше, иначе старт
-if(!location.hash.match(/^#r=/)) show('startScr');
+// открытие: стартовый экран
+show('startScr');
 </script>
 </body>
 </html>
